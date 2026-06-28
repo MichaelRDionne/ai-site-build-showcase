@@ -21,6 +21,8 @@ Why it matters: many AI prototypes fail because they look impressive but do not 
 
 Open `gallery/index.html` in a browser.
 
+For a more app-like example, open `gallery/synthetic-ops-dashboard.html`.
+
 ## Case Studies
 
 - `case-studies/clinical-landing-page.md`

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Synthetic Ops Dashboard</title>
+    <style>
+      :root {
+        --bg: #f3f1ea;
+        --panel: #fffdf8;
+        --ink: #182126;
+        --muted: #5c6b72;
+        --line: #d8d3c7;
+        --teal: #155f5a;
+        --gold: #b58424;
+        --red: #9f3a2c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top left, rgba(21, 95, 90, 0.08), transparent 28%),
+          linear-gradient(180deg, #faf7f0 0%, var(--bg) 100%);
+        color: var(--ink);
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 20px 56px;
+      }
+      .hero {
+        display: grid;
+        gap: 16px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.92);
+      }
+      .eyebrow {
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 0.95;
+        font-weight: 700;
+      }
+      .subcopy {
+        max-width: 780px;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .stats,
+      .queues {
+        display: grid;
+        gap: 16px;
+        margin-top: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        padding: 18px;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .value {
+        margin-top: 8px;
+        font-size: 34px;
+        line-height: 1;
+      }
+      .queue-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+      .queue-title h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .chip {
+        padding: 4px 8px;
+        border: 1px solid currentColor;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .high { color: var(--red); }
+      .medium { color: var(--gold); }
+      .routine { color: var(--teal); }
+      ul {
+        margin: 14px 0 0;
+        padding-left: 18px;
+        line-height: 1.6;
+      }
+      .footer-note {
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Synthetic build example</div>
+        <h1>Follow-up operations view designed for scanning, not showing off.</h1>
+        <p class="subcopy">
+          This is a sanitized prototype page for a small healthcare operations team. The goal is fast review:
+          what is overdue, what needs clinician review, and what can be handled operationally today.
+        </p>
+      </section>
+
+      <section class="stats" aria-label="dashboard metrics">
+        <article class="panel">
+          <div class="label">Open follow-ups</div>
+          <div class="value">18</div>
+        </article>
+        <article class="panel">
+          <div class="label">Clinician review</div>
+          <div class="value">4</div>
+        </article>
+        <article class="panel">
+          <div class="label">Ops ready today</div>
+          <div class="value">9</div>
+        </article>
+        <article class="panel">
+          <div class="label">Monitoring gaps</div>
+          <div class="value">3</div>
+        </article>
+      </section>
+
+      <section class="queues" aria-label="queue examples">
+        <article class="panel">
+          <div class="queue-title">
+            <h2>Clinician review</h2>
+            <span class="chip high">High attention</span>
+          </div>
+          <ul>
+            <li>Risk language present in follow-up message</li>
+            <li>Medication concern mixed with missed visit outreach</li>
+            <li>Symptom change needs licensed review before contact</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <div class="queue-title">
+            <h2>Operational outreach</h2>
+            <span class="chip routine">Routine</span>
+          </div>
+          <ul>
+            <li>Reschedule missed visit</li>
+            <li>Confirm lab completion reminder</li>
+            <li>Insurance form follow-up</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <div class="queue-title">
+            <h2>Monitoring watchlist</h2>
+            <span class="chip medium">Review today</span>
+          </div>
+          <ul>
+            <li>Required monitoring task still incomplete</li>
+            <li>Need human check before queue closeout</li>
+            <li>Escalation owner not yet assigned</li>
+          </ul>
+        </article>
+      </section>
+
+      <p class="footer-note">
+        Synthetic example only. No patient data, no production screenshots, and no vendor workflow exports are used here.
+      </p>
+    </main>
+  </body>
+</html>
