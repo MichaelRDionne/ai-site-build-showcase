@@ -11,6 +11,12 @@ This repo shows how I use AI and code together to move from rough idea to usable
 - Waitlist and onboarding pages for small healthcare teams.
 - Prompt-to-site workflows that document the reasoning and iteration path.
 
+## Recruiter Quick Scan
+
+This repo shows the product side of my AI work: I can turn a rough idea into a working interface, inspect whether the result is usable, and keep the copy aligned with real-world constraints. The examples are intentionally simple because the goal is speed, clarity, and safe iteration.
+
+Why it matters: many AI prototypes fail because they look impressive but do not support a real user decision. I care about workflow fit first, visual polish second.
+
 ## View Locally
 
 Open `gallery/index.html` in a browser.
@@ -24,3 +30,10 @@ Open `gallery/index.html` in a browser.
 ## Safety Boundary
 
 The examples are sanitized and synthetic. They do not contain private business data, patient data, production screenshots, or internal workflow exports.
+
+## Next Build Ideas
+
+- Add before/after screenshots for each case study.
+- Add a small operations-dashboard page backed by synthetic JSON.
+- Add a design review checklist for healthcare landing pages.
+- Add a short video walkthrough once the examples are more visual.
