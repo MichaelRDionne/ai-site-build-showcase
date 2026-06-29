@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">AI-assisted operations dashboard preview</title>
+  <desc id="desc">A synthetic operations dashboard preview showing open follow-ups, clinician review, operational outreach, and monitoring watchlist cards.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f6f1e8; }
+      .ink { fill: #182126; font-family: Georgia, "Times New Roman", serif; }
+      .sans { font-family: Avenir, Helvetica, Arial, sans-serif; }
+      .muted { fill: #687076; font-family: Avenir, Helvetica, Arial, sans-serif; }
+      .panel { fill: #fffdf8; stroke: #d8d0c2; stroke-width: 1.5; }
+      .nav { fill: #28343a; }
+      .teal { fill: #155f5a; }
+      .gold { fill: #a46f1c; }
+      .red { fill: #9f3a2c; }
+      .blue { fill: #2f5f82; }
+      .line { stroke: #d8d0c2; stroke-width: 1.5; }
+      .title { font-size: 42px; font-weight: 700; }
+      .metric { font-size: 50px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+      .body { font-size: 21px; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="720"/>
+  <rect x="42" y="36" width="1116" height="72" rx="6" class="nav"/>
+  <text x="72" y="81" fill="#ffffff" class="sans" font-size="28" font-weight="800">AI Site Build Showcase</text>
+  <text x="896" y="81" fill="#cbd5d8" class="sans" font-size="18">Synthetic ops dashboard preview</text>
+
+  <text x="58" y="164" class="ink title">Follow-up operations view</text>
+  <text x="58" y="208" class="ink title">designed for scanning.</text>
+  <text x="60" y="246" class="muted body">A sanitized app-like example showing how a rough idea becomes a usable interface.</text>
+
+  <rect x="58" y="286" width="250" height="116" rx="8" class="panel"/>
+  <text x="82" y="322" class="muted label">OPEN FOLLOW-UPS</text>
+  <text x="82" y="376" class="ink metric">18</text>
+  <rect x="58" y="424" width="250" height="116" rx="8" class="panel"/>
+  <text x="82" y="460" class="muted label">OPS READY TODAY</text>
+  <text x="82" y="514" class="ink metric">9</text>
+
+  <rect x="338" y="286" width="250" height="116" rx="8" class="panel"/>
+  <text x="362" y="322" class="muted label">CLINICIAN REVIEW</text>
+  <text x="362" y="376" class="red metric">4</text>
+  <rect x="338" y="424" width="250" height="116" rx="8" class="panel"/>
+  <text x="362" y="460" class="muted label">MONITORING GAPS</text>
+  <text x="362" y="514" class="gold metric">3</text>
+
+  <rect x="630" y="286" width="514" height="254" rx="8" class="panel"/>
+  <text x="660" y="328" class="muted label">QUEUE SNAPSHOT</text>
+  <line x1="660" y1="356" x2="1114" y2="356" class="line"/>
+  <circle cx="678" cy="396" r="8" class="red"/>
+  <text x="704" y="404" class="ink body">Risk language needs review</text>
+  <circle cx="678" cy="452" r="8" class="blue"/>
+  <text x="704" y="460" class="ink body">Reschedule missed visit</text>
+  <circle cx="678" cy="508" r="8" class="gold"/>
+  <text x="704" y="516" class="ink body">Monitoring task incomplete</text>
+
+  <rect x="58" y="580" width="1086" height="70" rx="8" fill="#fffdf8" stroke="#d8d0c2" stroke-width="1.5"/>
+  <text x="86" y="610" class="teal sans" font-size="20" font-weight="800">Prompt-to-interface workflow</text>
+  <text x="86" y="638" class="muted body">Audience, data boundary, layout, copy, and review states are visible before polish.</text>
+</svg>

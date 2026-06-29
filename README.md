@@ -4,6 +4,10 @@ Portfolio gallery for AI-assisted website and app builds.
 
 This repo shows how I use AI and code together to move from rough idea to usable interface: define the audience, generate structure, build a working static version, inspect the result, and iterate toward clarity.
 
+![Synthetic operations dashboard preview](assets/site-build-dashboard-preview.svg)
+
+This visual preview summarizes the kind of app-like surface I build from prompts: constrained workflow, readable state, and synthetic operations data.
+
 ## Showcase Areas
 
 - Healthcare education landing pages.
