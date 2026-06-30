@@ -8,6 +8,11 @@ This repo shows how I use AI and code together to move from rough idea to usable
 
 This visual preview summarizes the kind of app-like surface I build from prompts: constrained workflow, readable state, and synthetic operations data.
 
+## Live Demo
+
+- Gallery: https://michaelrdionne.github.io/ai-site-build-showcase/
+- Synthetic dashboard: https://michaelrdionne.github.io/ai-site-build-showcase/synthetic-ops-dashboard.html
+
 ## Showcase Areas
 
 - Healthcare education landing pages.
