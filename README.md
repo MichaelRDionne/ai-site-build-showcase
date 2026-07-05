@@ -38,6 +38,12 @@ For a more app-like example, open `gallery/synthetic-ops-dashboard.html`.
 - `case-studies/education-waitlist-page.md`
 - `case-studies/ops-dashboard.md`
 
+Each case study includes a Before / After Iteration section: the initial prompt, first result, critique, and final design decision.
+
+## Design Review
+
+- `docs/design-review-checklist.md` — a checklist for reviewing AI-generated healthcare landing pages before they ship.
+
 ## Safety Boundary
 
 The examples are sanitized and synthetic. They do not contain private business data, patient data, production screenshots, or internal workflow exports.
@@ -46,5 +52,4 @@ The examples are sanitized and synthetic. They do not contain private business d
 
 - Add before/after screenshots for each case study.
 - Add a small operations-dashboard page backed by synthetic JSON.
-- Add a design review checklist for healthcare landing pages.
 - Add a short video walkthrough once the examples are more visual.
