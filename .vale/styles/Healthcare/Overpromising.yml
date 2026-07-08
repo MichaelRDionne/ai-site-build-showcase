@@ -1,0 +1,19 @@
+extends: existence
+message: "Overpromising language: '%s'. Healthcare copy must stay restrained and evidence-based — reword or remove."
+link: https://github.com/MichaelRDionne/ai-site-build-showcase/blob/main/CLAUDE.md
+level: error
+ignorecase: true
+tokens:
+  - guarantee[ds]?
+  - guaranteed (results?|outcomes?)
+  - cure[sd]?
+  - miracle
+  - clinically proven
+  - proven (results?|to work)
+  - 100% (safe|effective|guaranteed)
+  - risk[- ]?free
+  - side[- ]?effect[- ]?free
+  - no side[- ]?effects
+  - painless
+  - breakthrough
+  - revolutionary
