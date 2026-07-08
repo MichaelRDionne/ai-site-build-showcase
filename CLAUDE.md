@@ -32,17 +32,50 @@ Treat it as content and static markup, not a software project.
 │   └── synthetic-ops-dashboard.html   # Standalone dashboard prototype
 ├── prompts/
 │   └── prompt-to-site-workflow.md     # The 6-step build workflow
+├── scripts/
+│   └── check-site.py            # Stdlib-only validator for gallery/ (lint/test)
+├── .claude/
+│   ├── settings.json            # Registers the SessionStart hook
+│   └── hooks/session-start.sh   # Runs check-site.py at session start
 └── .github/workflows/
     └── pages.yml                # GitHub Pages deploy (publishes gallery/ on push to main)
 ```
 
 ## Development Workflow
 
-- **No tooling.** There is nothing to install, build, lint, or test. Do not add
-  a package manager, bundler, or framework unless explicitly asked.
+- **No build tooling / dependencies.** There is nothing to install, bundle, or
+  transpile. Do not add a package manager, bundler, or framework unless
+  explicitly asked.
 - **Preview locally** by opening the HTML files directly in a browser:
   - `gallery/index.html` — the landing/gallery page
   - `gallery/synthetic-ops-dashboard.html` — the dashboard prototype
+
+### Validate the site (`scripts/check-site.py`)
+
+`python3 scripts/check-site.py` is the repo's lint/test. It's a
+**dependency-free, stdlib-only** validator for the deployable `gallery/`
+directory. It fails (exit 1) if any page:
+
+- doesn't parse as HTML,
+- references an **external resource** (`<link href>`, `<script src>`, or
+  `<img src>` pointing at `http://`, `https://`, or `//`) — pages must stay
+  self-contained; `data:` URIs are allowed,
+- has an internal `<a href>` relative link that doesn't resolve to a file in
+  `gallery/`, or
+- (dashboard) is missing the synthetic-data disclaimer (the word "synthetic").
+
+Run it after editing anything under `gallery/`, and before pushing to `main`
+(which auto-deploys). It accepts an optional path arg to override the gallery
+dir.
+
+### SessionStart hook (web / mobile sessions)
+
+`.claude/hooks/session-start.sh` (registered in `.claude/settings.json`) runs
+`check-site.py` at the start of every session so you immediately know whether
+the site is deploy-healthy — useful on web/mobile where you can't eyeball the
+rendered page. It runs **synchronously** and is non-fatal: it surfaces problems
+but still lets the session start, and also exports `SITE_DIR` for convenience.
+The hook takes effect for all future sessions once merged into `main`.
 - **Deployment is automatic.** `.github/workflows/pages.yml` uploads the
   `gallery/` directory and deploys to GitHub Pages on every push to `main`
   (or via manual `workflow_dispatch`). Only files under `gallery/` are served.
