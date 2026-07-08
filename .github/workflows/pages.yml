@@ -4,23 +4,88 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
+# Least privilege by default; the deploy job widens its own scope below.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
+  # ---------------------------------------------------------------------------
+  # Hard gate. Deterministic, offline, no third-party actions. Deploy depends
+  # on this passing, so a broken site never reaches GitHub Pages.
+  # ---------------------------------------------------------------------------
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate site (check-site.py)
+        run: python3 scripts/check-site.py
+
+  # ---------------------------------------------------------------------------
+  # Advisory quality checks. These surface problems as annotations but do NOT
+  # block the deploy (continue-on-error), because their CI behavior hasn't been
+  # verified against this repo yet. Once you've seen a green run you trust, move
+  # any of these steps into the `validate` job above to make it a hard gate.
+  # ---------------------------------------------------------------------------
+  quality:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # W3C Nu HTML validation (+ inline CSS). Docker-based; no toolchain here.
+      - name: Validate HTML (W3C Nu)
+        uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: gallery/
+          css: true
+
+      # Broken-link checking (internal + external). check-site.py already gates
+      # internal links; this adds external-URL coverage (e.g. the case-study
+      # GitHub links). GITHUB_TOKEN avoids github.com rate limits.
+      - name: Check links (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: "--no-progress --max-retries 3 gallery"
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Copy discipline: flags overpromising language in the healthcare copy,
+      # using the self-contained Vale style in .vale/styles/Healthcare/ (no
+      # `vale sync` / external packages needed).
+      - name: Lint copy (Vale)
+        uses: vale-cli/vale-action@v2.1.1
+        with:
+          files: gallery
+          reporter: github-check
+          fail_on_error: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ---------------------------------------------------------------------------
+  # Deploy. Runs only on pushes to main / manual dispatch (never on PRs), and
+  # only after the hard gate passes.
+  # ---------------------------------------------------------------------------
   deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
