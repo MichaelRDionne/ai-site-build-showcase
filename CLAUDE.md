@@ -26,7 +26,8 @@ Treat it as content and static markup, not a software project.
 │   ├── education-waitlist-page.md
 │   └── ops-dashboard.md
 ├── docs/
-│   └── recruiter-quick-scan.md  # "What this demonstrates" / "What to ask me"
+│   ├── recruiter-quick-scan.md  # "What this demonstrates" / "What to ask me"
+│   └── toolkit.md               # Curated, verified tools/models for this workflow
 ├── gallery/                     # The deployed site (this dir is published to Pages)
 │   ├── index.html               # Landing page with case-study cards
 │   └── synthetic-ops-dashboard.html   # Standalone dashboard prototype
@@ -34,11 +35,13 @@ Treat it as content and static markup, not a software project.
 │   └── prompt-to-site-workflow.md     # The 6-step build workflow
 ├── scripts/
 │   └── check-site.py            # Stdlib-only validator for gallery/ (lint/test)
+├── .vale.ini                    # Vale config (copy linting)
+├── .vale/styles/Healthcare/     # Self-contained Vale style (overpromising rule)
 ├── .claude/
 │   ├── settings.json            # Registers the SessionStart hook
 │   └── hooks/session-start.sh   # Runs check-site.py at session start
 └── .github/workflows/
-    └── pages.yml                # GitHub Pages deploy (publishes gallery/ on push to main)
+    └── pages.yml                # CI (validate + advisory quality) + Pages deploy
 ```
 
 ## Development Workflow
@@ -76,12 +79,30 @@ the site is deploy-healthy — useful on web/mobile where you can't eyeball the
 rendered page. It runs **synchronously** and is non-fatal: it surfaces problems
 but still lets the session start, and also exports `SITE_DIR` for convenience.
 The hook takes effect for all future sessions once merged into `main`.
-- **Deployment is automatic.** `.github/workflows/pages.yml` uploads the
-  `gallery/` directory and deploys to GitHub Pages on every push to `main`
-  (or via manual `workflow_dispatch`). Only files under `gallery/` are served.
+- **CI + deployment (`.github/workflows/pages.yml`).** Runs on pushes to `main`,
+  on pull requests, and via `workflow_dispatch`. Three jobs:
+  - `validate` — **hard gate**: runs `check-site.py`. Deploy depends on it, so a
+    broken site never reaches Pages.
+  - `quality` — **advisory** (`continue-on-error`, does not block deploy): W3C Nu
+    HTML validation, `lychee` link checking, and Vale copy linting. Promote any
+    of these into `validate` once you trust their runs.
+  - `deploy` — uploads `gallery/` to GitHub Pages; runs only on non-PR events
+    after `validate` passes. Only files under `gallery/` are served.
   Live URLs:
   - Gallery: https://michaelrdionne.github.io/ai-site-build-showcase/
   - Dashboard: https://michaelrdionne.github.io/ai-site-build-showcase/synthetic-ops-dashboard.html
+
+### Copy linting (Vale)
+
+`.vale.ini` + `.vale/styles/Healthcare/` define a **self-contained** Vale style
+(no external packages, no `vale sync`) that flags overpromising language in the
+gallery copy — enforcing the healthcare copy discipline below. Runs as an
+advisory CI step; run locally with `vale gallery` after installing Vale. Keep
+tokens high-signal to avoid false positives (see the style's README).
+
+See `docs/toolkit.md` for a curated, verified list of other tools and models
+that fit this workflow (synthetic data, classless CSS, prompt systematization,
+copy-safety and accessibility models).
 
 ## Key Conventions
 
