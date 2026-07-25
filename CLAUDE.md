@@ -132,8 +132,13 @@ This is a **healthcare-facing** portfolio. Copy must stay restrained and
 credible:
 - **Synthetic and sanitized only.** Never introduce real or realistic patient
   data, private business data, production screenshots, or vendor/workflow
-  exports. Every example must be clearly synthetic (the dashboard states this
-  explicitly in its footer note — preserve such disclaimers).
+  exports. Gallery pages and the dashboard must be clearly synthetic (the
+  dashboard states this explicitly in its footer note — preserve such
+  disclaimers).
+- **Live-build case studies stay unnamed.** Two case studies describe real
+  sites shipped for the author's own ventures and are labeled "Live build."
+  Keep that label accurate, and do **not** name the sites, brands, or URLs —
+  the anonymity is deliberate, not an oversight to fix.
 - **No overpromising.** Avoid guaranteed outcomes, active-placement/active-
   enrollment claims, or inflated capability statements. Separate future intent
   from current availability.

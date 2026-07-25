@@ -34,13 +34,17 @@ For a more app-like example, open `gallery/synthetic-ops-dashboard.html`.
 
 ## Case Studies
 
-- `case-studies/clinical-landing-page.md`
-- `case-studies/education-waitlist-page.md`
-- `case-studies/ops-dashboard.md`
+- `case-studies/clinical-landing-page.md` — live build
+- `case-studies/education-waitlist-page.md` — live build
+- `case-studies/ops-dashboard.md` — synthetic prototype
 
 ## Safety Boundary
 
-The examples are sanitized and synthetic. They do not contain private business data, patient data, production screenshots, or internal workflow exports.
+The gallery pages and the operations dashboard are synthetic. Two of the case
+studies describe live sites I designed and shipped for my own ventures; those
+sites are deliberately unnamed here, and only the patterns and copy discipline
+are described. Nothing in this repo contains patient data, private business
+data, production screenshots, or internal workflow exports.
 
 ## Next Build Ideas
 

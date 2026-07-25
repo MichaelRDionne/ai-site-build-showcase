@@ -1,5 +1,7 @@
 # Operations Dashboard Case Study
 
+*Synthetic prototype — built to demonstrate the pattern, not shipped to users.*
+
 ## Brief
 
 Prototype a dashboard for synthetic clinical operations data: follow-up queues, overdue outreach, and items requiring clinician review.
